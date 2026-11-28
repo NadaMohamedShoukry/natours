@@ -1,4 +1,5 @@
 const Tour = require('../models/tourModel');
+const AppError = require('../utils/appError');
 const catchAsync = require('../utils/catchAsync');
 
 exports.getOverview = catchAsync(async (req, res, next) => {
@@ -31,6 +32,9 @@ exports.getTourDetails = catchAsync(async (req, res, next) => {
     path: 'reviews',
     select: 'review rating user',
   });
+  if (!tour) {
+    return next(new AppError('No tour found', 404));
+  }
   // 2) Build template
   // 3) Render template using tour data
   //will rener the template we pass in

@@ -59,32 +59,45 @@ exports.authenticate = catchAsync(async (req, res, next) => {
   next();
 });
 //To check if the user is logged in or not
-exports.isLoggedIn = catchAsync(async (req, res, next) => {
-  if (req.cookies.jwt) {
-    //1 - verify the token
-    // made jwt.verify return a promise so we do not break the async flow
-    const decoded = await promisify(jwt.verify)(
-      req.cookies.jwt,
-      process.env.JWT_SECRET,
-    );
+exports.isLoggedIn = async (req, res, next) => {
+  try {
+    if (req.cookies.jwt) {
+      //1 - verify the token
+      // made jwt.verify return a promise so we do not break the async flow
+      const decoded = await promisify(jwt.verify)(
+        req.cookies.jwt,
+        process.env.JWT_SECRET,
+      );
 
-    // 2 - check if the user still exists
-    const currentUser = await User.findById(decoded.id);
-    if (!currentUser) return next();
+      // 2 - check if the user still exists
+      const currentUser = await User.findById(decoded.id);
+      if (!currentUser) return next();
 
-    //3 - check if the user has recently changed their password
-    // iat => issued at
-    if (currentUser.changedPasswordAfter(decoded.iat)) return next();
+      //3 - check if the user has recently changed their password
+      // iat => issued at
+      if (currentUser.changedPasswordAfter(decoded.iat)) return next();
 
+      // there is a logged in user
+      // pug templates will have access tp response.locals
+      // user will be a variable available in pug templates
+      res.locals.user = currentUser;
+      return next();
+    }
+  } catch (err) {
     // there is a logged in user
-
-    // pug templates will have access tp response.locals
-    // user will be a variable available in pug templates
-    res.locals.user = currentUser;
     return next();
   }
   next();
-});
+};
+exports.logout = (req, res) => {
+  //create a cookie with the same name of the token to replace the actual token in the browser
+  // then when the client send another request with this token he will not be identified
+  res.cookie('jwt', 'loggedout', {
+    expiresIn: new Date(Date.now() * 10 * 1000), //10 sec
+    httpOnly: true,
+  });
+  res.status(200).json({ status: 'success' });
+};
 // Create a wrapper function that will return the middleware function.
 // because we can not pass arguments in a middleware function.
 exports.authorize =

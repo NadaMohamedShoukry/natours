@@ -7161,7 +7161,7 @@ exports.showAlert = showAlert;
 Object.defineProperty(exports, "__esModule", {
   value: true
 });
-exports.login = void 0;
+exports.logout = exports.login = void 0;
 require("core-js/modules/web.timers.js");
 require("core-js/modules/web.immediate.js");
 require("core-js/modules/web.dom.iterable.js");
@@ -7189,10 +7189,30 @@ const login = async (email, password) => {
       }, 1500); // one and a half sec
     }
   } catch (err) {
-    (0, _alert.showAlert)('error', err.res.data.message);
+    (0, _alert.showAlert)('error', err.response.data.message);
   }
 };
 exports.login = login;
+const logout = async () => {
+  try {
+    const res = await (0, _axios.default)({
+      method: 'GET',
+      url: 'http://localhost:3000/api/v1/users/logout'
+    });
+    if (res.data.status === 'success') {
+      (0, _alert.showAlert)('success', 'Logged out successfully!');
+      // force a reload from the server and not from browser cache
+      // without out the same page might be reloaded from the cache
+      location.reload(true);
+      // window.setTimeout(() => {
+      //   location.assign('/login');
+      // }, 1500); // one and a half sec
+    }
+  } catch (err) {
+    (0, _alert.showAlert)('error', 'Error logging out! Please try again later.');
+  }
+};
+exports.logout = logout;
 },{"core-js/modules/web.timers.js":"../../node_modules/core-js/modules/web.timers.js","core-js/modules/web.immediate.js":"../../node_modules/core-js/modules/web.immediate.js","core-js/modules/web.dom.iterable.js":"../../node_modules/core-js/modules/web.dom.iterable.js","axios":"../../node_modules/axios/index.js","./alert":"alert.js"}],"mapbox.js":[function(require,module,exports) {
 "use strict";
 
@@ -7258,6 +7278,7 @@ var _mapbox = require("./mapbox");
 // DOM Elements
 const mapBox = document.getElementById('map');
 const loginForm = document.querySelector('.form');
+const logoutBtn = document.querySelector('.nav__el--logout');
 
 //Delegation
 if (mapBox) {
@@ -7271,6 +7292,9 @@ if (loginForm) {
     const password = document.getElementById('password').value;
     (0, _login.login)(email, password);
   });
+}
+if (logoutBtn) {
+  logoutBtn.addEventListener('click', _login.logout);
 }
 },{"./login":"login.js","./mapbox":"mapbox.js"}],"../../node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
 var global = arguments[3];
