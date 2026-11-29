@@ -86,7 +86,9 @@ app.use('/api', limiter);
 //Body parser : reading data from body in req.body
 // here we can limit the amount of data sent in the body.
 app.use(express.json({ limit: '10kb' }));
-
+// to parse form data in the url
+// extended:true :- will allow us to pass complex data
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 // Data sanitization aganist NoSQL query injection.
 // this middleware looks at the request body, the request querystring and also the request.params
 // and it will filter out all the dollar sign and dots because that is how mongoDB operators are written
