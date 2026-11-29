@@ -56,6 +56,9 @@ exports.authenticate = catchAsync(async (req, res, next) => {
 
   // Grand Access to Protected Route
   req.user = currentUser;
+  // user will be a variable available in pug templates
+  // To use it in account template
+  res.locals.user = currentUser;
   next();
 });
 //To check if the user is logged in or not

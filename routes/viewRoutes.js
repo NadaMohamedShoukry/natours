@@ -4,11 +4,16 @@ const authController = require('../controllers/authController');
 
 const router = express.Router();
 
-router.use(authController.isLoggedIn);
-//A route to access te templet
+//A route to access te template
 // get -> for rendering templates in the browser
 
-router.get('/', viewsController.getOverview);
-router.get('/tour/:slug', viewsController.getTourDetails);
-router.get('/login', viewsController.getLoginForm);
+router.get('/', authController.isLoggedIn, viewsController.getOverview);
+router.get(
+  '/tour/:slug',
+  authController.isLoggedIn,
+  viewsController.getTourDetails,
+);
+router.get('/login', authController.isLoggedIn, viewsController.getLoginForm);
+router.get('/me', authController.authenticate, viewsController.getAccount);
+
 module.exports = router;
