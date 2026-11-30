@@ -1,19 +1,20 @@
 import axios from 'axios';
 import { showAlert } from './alert';
 
-export const updateUserData = async (name, email) => {
+export const updateSettings = async (data, type) => {
   try {
+    const url =
+      type === 'password'
+        ? 'http://localhost:3000/api/v1/users/updatePassword'
+        : 'http://localhost:3000/api/v1/users/updateMe';
     const res = await axios({
       method: 'PATCH',
-      url: 'http://localhost:3000/api/v1/users/updateMe',
-      data: {
-        name,
-        email,
-      },
+      url,
+      data,
     });
     console.log(res.data);
     if (res.data.status === 'success') {
-      showAlert('success', 'Your data updated successfully!');
+      showAlert('success', `Your ${type.toUpperCase()} updated successfully!`);
       location.reload(true);
     }
   } catch (err) {
