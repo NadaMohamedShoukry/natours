@@ -36,7 +36,7 @@ export const logout = async () => {
     if (res.data.status === 'success') {
       showAlert('success', 'Logged out successfully!');
       // force a reload from the server and not from browser cache
-      // without out the same page might be reloaded from the cache
+      // without it the same page might be reloaded from the cache
       location.reload(true);
       // window.setTimeout(() => {
       //   location.assign('/login');

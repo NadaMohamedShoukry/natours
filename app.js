@@ -45,8 +45,12 @@ app.use(
           "'self'",
           'https://api.mapbox.com',
           'https://cdnjs.cloudflare.com',
+          'https://fonts.googleapis.com',
         ],
+        // fonts.googleapis.com: serves the CSS stylesheet.
+        // fonts.gstatic.com: serves the actual font files.
         styleSrc: ["'self'", 'https://api.mapbox.com', "'unsafe-inline'"],
+        fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         connectSrc: [
           "'self'",
           'https://api.mapbox.com',

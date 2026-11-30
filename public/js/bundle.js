@@ -7202,7 +7202,7 @@ const logout = async () => {
     if (res.data.status === 'success') {
       (0, _alert.showAlert)('success', 'Logged out successfully!');
       // force a reload from the server and not from browser cache
-      // without out the same page might be reloaded from the cache
+      // without it the same page might be reloaded from the cache
       location.reload(true);
       // window.setTimeout(() => {
       //   location.assign('/login');
@@ -7213,7 +7213,37 @@ const logout = async () => {
   }
 };
 exports.logout = logout;
-},{"core-js/modules/web.timers.js":"../../node_modules/core-js/modules/web.timers.js","core-js/modules/web.immediate.js":"../../node_modules/core-js/modules/web.immediate.js","core-js/modules/web.dom.iterable.js":"../../node_modules/core-js/modules/web.dom.iterable.js","axios":"../../node_modules/axios/index.js","./alert":"alert.js"}],"mapbox.js":[function(require,module,exports) {
+},{"core-js/modules/web.timers.js":"../../node_modules/core-js/modules/web.timers.js","core-js/modules/web.immediate.js":"../../node_modules/core-js/modules/web.immediate.js","core-js/modules/web.dom.iterable.js":"../../node_modules/core-js/modules/web.dom.iterable.js","axios":"../../node_modules/axios/index.js","./alert":"alert.js"}],"updateSettings.js":[function(require,module,exports) {
+"use strict";
+
+Object.defineProperty(exports, "__esModule", {
+  value: true
+});
+exports.updateUserData = void 0;
+var _axios = _interopRequireDefault(require("axios"));
+var _alert = require("./alert");
+function _interopRequireDefault(e) { return e && e.__esModule ? e : { default: e }; }
+const updateUserData = async (name, email) => {
+  try {
+    const res = await (0, _axios.default)({
+      method: 'PATCH',
+      url: 'http://localhost:3000/api/v1/users/updateMe',
+      data: {
+        name,
+        email
+      }
+    });
+    console.log(res.data);
+    if (res.data.status === 'success') {
+      (0, _alert.showAlert)('success', 'Your data updated successfully!');
+      location.reload(true);
+    }
+  } catch (err) {
+    (0, _alert.showAlert)('error', err.response.data.message);
+  }
+};
+exports.updateUserData = updateUserData;
+},{"axios":"../../node_modules/axios/index.js","./alert":"alert.js"}],"mapbox.js":[function(require,module,exports) {
 "use strict";
 
 Object.defineProperty(exports, "__esModule", {
@@ -7272,6 +7302,7 @@ exports.displayMap = displayMap;
 "use strict";
 
 var _login = require("./login");
+var _updateSettings = require("./updateSettings");
 var _mapbox = require("./mapbox");
 /* global document */
 
@@ -7279,7 +7310,7 @@ var _mapbox = require("./mapbox");
 const mapBox = document.getElementById('map');
 const loginForm = document.querySelector('.form--login');
 const logoutBtn = document.querySelector('.nav__el--logout');
-
+const userDataForm = document.querySelector('.form-user-data');
 //Delegation
 if (mapBox) {
   const locations = JSON.parse(mapBox.dataset.locations);
@@ -7296,7 +7327,15 @@ if (loginForm) {
 if (logoutBtn) {
   logoutBtn.addEventListener('click', _login.logout);
 }
-},{"./login":"login.js","./mapbox":"mapbox.js"}],"../../node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
+if (userDataForm) {
+  userDataForm.addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+    (0, _updateSettings.updateUserData)(name, email);
+  });
+}
+},{"./login":"login.js","./updateSettings":"updateSettings.js","./mapbox":"mapbox.js"}],"../../node_modules/parcel-bundler/src/builtins/hmr-runtime.js":[function(require,module,exports) {
 var global = arguments[3];
 var OVERLAY_ID = '__parcel__error__overlay__';
 var OldModule = module.bundle.Module;
