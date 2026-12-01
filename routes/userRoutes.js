@@ -23,6 +23,7 @@ router.patch(
   '/updateMe',
   authController.authenticate,
   userController.uploadSinglePhoto,
+  userController.resizeUserPhoto,
   userController.updateMe,
 );
 router.delete(
