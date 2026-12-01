@@ -1,8 +1,40 @@
+const multer = require('multer');
 const User = require('../models/userModel');
 const AppError = require('../utils/appError');
 const catchAsync = require('../utils/catchAsync');
 const factory = require('./handlerFactory');
+// Configure Multer
+// multer.diskStorage() is a storage engine in the multer middleware for Express.js
+// that saves uploaded files directly to the server's local filesystem.
+const multerStorage = multer.diskStorage({
+  // cb => callback function (like next() in middleware)
+  // 1) Set the destination
+  destination: (req, file, cb) => {
+    cb(null, 'public/img/users');
+  },
+  // 2) Set filename
+  filename: (req, file, cb) => {
+    // user-userId-cuurentTimeStamp.ext  -> to ensure unique file names
+    // 'image/jpeg'
+    const ext = file.mimetype.split('/')[1];
+    cb(null, `user-${req.user.id}-${Date.now()}.${ext}`);
+  },
+});
+// To check wether the uploaded file is an image or not
+const multerFilter = (req, file, cb) => {
+  if (file.mimetype.startsWith('image')) {
+    cb(null, true);
+  } else {
+    cb(new AppError('Not an image! Please upload only images.', 400), false);
+  }
+};
+const upload = multer({ storage: multerStorage, fileFilter: multerFilter });
 
+// without dest it will be saved in the destination option
+// const upload = multer({ dest: 'public/img/users' });
+
+// For a single image
+exports.uploadSinglePhoto = upload.single('photo');
 exports.getMe = (req, res, next) => {
   req.params.id = req.user.id;
   next();
@@ -20,6 +52,8 @@ const filteredObj = (obj, ...allowedFields) => {
 
 // to make the user update his own data
 exports.updateMe = catchAsync(async (req, res, next) => {
+  console.log(req.body);
+  console.log(req.file);
   // 1 - Create error if user POSTs password data.
   if (req.body.password || req.body.passwordConfirm) {
     return next(
@@ -33,6 +67,8 @@ exports.updateMe = catchAsync(async (req, res, next) => {
   // runValidators: true to validate the document
   //filtered out unwaned field names.
   const filteredBody = filteredObj(req.body, 'name', 'email');
+  // Add the photo property to the object that is going tobe updated
+  if (req.file) filteredBody.photo = req.file.filename;
   const updatedUser = await User.findByIdAndUpdate(req.user.id, filteredBody, {
     new: true,
     runValidators: true,
