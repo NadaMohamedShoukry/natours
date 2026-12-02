@@ -40,20 +40,21 @@ const upload = multer({ storage: multerStorage, fileFilter: multerFilter });
 // For a single image
 exports.uploadSinglePhoto = upload.single('photo');
 // To resize images and make them squares
-exports.resizeUserPhoto = (req, res, next) => {
+exports.resizeUserPhoto = catchAsync(async (req, res, next) => {
   if (!req.file) return next();
   // Define the filename : to use it in the updateMe route handler
   req.file.filename = `user-${req.user.id}-${Date.now()}.jpeg`;
   // convert images to jpeg
   // {quality:90 %} to reduce quality
-  sharp(req.file.buffer)
+  //Takes time and we do not want it to block the event loop.
+  await sharp(req.file.buffer)
     .resize(500, 500)
     .toFormat('jpeg')
     .jpeg({ quality: 90 })
     .toFile(`public/img/users/${req.file.filename}`); // to  save it to the filesystem in the disc
 
   next();
-};
+});
 exports.getMe = (req, res, next) => {
   req.params.id = req.user.id;
   next();

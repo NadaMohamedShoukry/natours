@@ -37,6 +37,8 @@ router
   .patch(
     authController.authenticate,
     authController.authorize('admin', 'lead-guide'),
+    tourController.uploadTourImages,
+    tourController.resizeTourImages,
     tourController.updateTour,
   )
   .delete(
