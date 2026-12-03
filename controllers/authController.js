@@ -5,7 +5,7 @@ const { promisify } = require('util');
 const User = require('../models/userModel');
 const catchAsync = require('../utils/catchAsync');
 const AppError = require('../utils/appError');
-const sendEmail = require('../utils/email');
+const Email = require('../utils/email');
 
 //Middleware
 exports.authenticate = catchAsync(async (req, res, next) => {
@@ -159,6 +159,9 @@ exports.signup = catchAsync(async (req, res, next) => {
     passwordConfirm: req.body.passwordConfirm,
     passwordChangedAt: req.body.passwordChangedAt,
   });
+  const url = `${req.protocol}://${req.hostname}:${process.env.PORT}/me`;
+  console.log(url);
+  await new Email(newUser, url).sendWelcome();
   //secret key need to be 32 char long .. longer is better too
   // payload , secret , when it will expire
   //header is generated automaticly
@@ -199,18 +202,10 @@ exports.forgotPassword = catchAsync(async (req, res, next) => {
   console.log(resetToken);
 
   //3- send this to the user's email
-  const resetURL = `${req.protocol}://${req.get('host')}/api/v1/users/resetPassword/${resetToken}`;
-
-  const message = `Forgot your password? Submit your new password with the confirm password to this url ${resetURL}.\nIf you didn't forget your password please ignore this email.`;
-
   try {
-    await sendEmail({
-      email: user.email,
-      subject: 'Your password reset token is valid for 10 min.',
-      message,
-    });
-
-    res.status(200).json({
+    const resetURL = `${req.protocol}://${req.get('host')}/api/v1/users/resetPassword/${resetToken}`;
+    await new Email(user, resetURL).sendPasswordReset();
+    return res.status(200).json({
       status: 'success',
       message: 'Token sent to email successfully.',
     });
