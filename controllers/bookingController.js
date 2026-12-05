@@ -3,6 +3,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const catchAsync = require('../utils/catchAsync');
 const Tour = require('../models/tourModel');
+const Booking = require('../models/bookingModel');
 
 exports.getCheckoutSession = catchAsync(async (req, res, next) => {
   // 1) Get the current booked tour
@@ -14,7 +15,7 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
     // (Info) about the Session Itself
     allowed_payment_method_types: ['card'],
     // The URL that will be called as sson as the card has been successfully charged.
-    success_url: `${req.protocol}://${req.get('host')}/`,
+    success_url: `${req.protocol}://${req.get('host')}/?tour=${req.params.tourId}&user=${req.user.id}&price=${tour.price}`,
     //The page that that the user goes to when they choose to cancel the payment.
     cancel_url: `${req.protocol}://${req.get('host')}/tour/${tour.slug}`,
     // To save the user in one step and make the checkout experience smoother.
@@ -49,4 +50,13 @@ exports.getCheckoutSession = catchAsync(async (req, res, next) => {
     status: 'success',
     session,
   });
+});
+
+exports.createCheckoutSession = catchAsync(async (req, res, next) => {
+  // TEMPORARY SOLUTION. (NOT SEQURE) Everyone can make bookings without paying.
+  const { tour, user, price } = req.query;
+  if (!tour || !user || !price) return next();
+  await Booking.create({ tour, user, price });
+  // Redirect => Create an new request to the home page.
+  res.redirect(req.originalUrl.split('?')[0]); /// this will create another request to the route url.
 });

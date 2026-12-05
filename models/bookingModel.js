@@ -3,12 +3,12 @@ const mongoose = require('mongoose');
 const bookingSchema = mongoose.Schema({
   tour: {
     type: mongoose.Schema.ObjectId,
-    ref: Tour,
+    ref: 'Tour',
     required: [true, 'Booking must belong to a tour.'],
   },
   user: {
     type: mongoose.Schema.ObjectId,
-    ref: User,
+    ref: 'User',
     required: [true, 'Booking must belong to a user.'],
   },
   price: {

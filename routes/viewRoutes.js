@@ -1,13 +1,18 @@
 const express = require('express');
 const viewsController = require('../controllers/viewsController');
 const authController = require('../controllers/authController');
-
+const bookingController = require('../controllers/bookingController');
 const router = express.Router();
 
 //A route to access te template
 // get -> for rendering templates in the browser
 
-router.get('/', authController.isLoggedIn, viewsController.getOverview);
+router.get(
+  '/',
+  bookingController.createCheckoutSession,
+  authController.isLoggedIn,
+  viewsController.getOverview,
+);
 router.get(
   '/tour/:slug',
   authController.isLoggedIn,
