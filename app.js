@@ -47,15 +47,22 @@ app.use(
           'https://api.mapbox.com',
           'https://cdnjs.cloudflare.com',
           'https://fonts.googleapis.com',
+          'https://js.stripe.com',
         ],
         // fonts.googleapis.com: serves the CSS stylesheet.
         // fonts.gstatic.com: serves the actual font files.
-        styleSrc: ["'self'", 'https://api.mapbox.com', "'unsafe-inline'"],
+        styleSrc: [
+          "'self'",
+          'https://api.mapbox.com',
+          'https://fonts.googleapis.com',
+          "'unsafe-inline'",
+        ],
         fontSrc: ["'self'", 'https://fonts.gstatic.com'],
         connectSrc: [
           "'self'",
           'https://api.mapbox.com',
           'https://events.mapbox.com',
+          'https://api.stripe.com',
         ],
         imgSrc: [
           "'self'",
@@ -65,6 +72,12 @@ app.use(
           'https://*.tiles.mapbox.com',
         ],
         workerSrc: ["'self'", 'blob:'],
+        frameSrc: [
+          "'self'",
+          'https://js.stripe.com',
+          'https://hooks.stripe.com',
+        ],
+        formAction: ["'self'", 'https://checkout.stripe.com'],
       },
     },
   }),

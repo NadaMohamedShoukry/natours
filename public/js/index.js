@@ -1,6 +1,7 @@
 import { login, logout } from './login';
 import { updateSettings } from './updateSettings';
 import { displayMap } from './mapbox';
+import { bookTour } from './stripe';
 /* global document */
 
 // DOM Elements
@@ -9,6 +10,8 @@ const loginForm = document.querySelector('.form--login');
 const logoutBtn = document.querySelector('.nav__el--logout');
 const userDataForm = document.querySelector('.form-user-data');
 const userPasswordForm = document.querySelector('.form-user-password');
+const bookingBtn = document.getElementById('book-tour');
+console.log(loginForm);
 console.log('Password form:', userPasswordForm);
 //Delegation
 if (mapBox) {
@@ -18,6 +21,7 @@ if (mapBox) {
 if (loginForm) {
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
+    console.log('Login form submitted!');
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     login(email, password);
@@ -54,5 +58,14 @@ if (userPasswordForm) {
     document.getElementById('password-current').value = '';
     document.getElementById('password').value = '';
     document.getElementById('password-confirm').value = '';
+  });
+}
+if (bookingBtn) {
+  bookingBtn.addEventListener('click', (e) => {
+    e.target.textContent = 'Processing....';
+    //  the dash in pug template tour-id will be converted to tourId
+    // const  tourId  = e.target.dataset.tourId;
+    const { tourId } = e.target.dataset;
+    bookTour(tourId);
   });
 }
