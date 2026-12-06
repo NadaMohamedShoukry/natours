@@ -1,6 +1,6 @@
 // eslint-disable-next-line import/no-extraneous-dependencies
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-
+const factory = require('./handlerFactory');
 const catchAsync = require('../utils/catchAsync');
 const Tour = require('../models/tourModel');
 const Booking = require('../models/bookingModel');
@@ -60,3 +60,12 @@ exports.createCheckoutSession = catchAsync(async (req, res, next) => {
   // Redirect => Create an new request to the home page.
   res.redirect(req.originalUrl.split('?')[0]); /// this will create another request to the route url.
 });
+
+exports.createBooking = factory.createDocument(Booking);
+exports.getAllBookings = factory.getAllDocuments(Booking);
+exports.getBooking = factory.getOneDocument(Booking);
+//The Admin can update the user from database.
+//Update all data but not passwords
+exports.updateBooking = factory.updateDocument(Booking);
+//The Admin can delete the user from database.
+exports.deleteBooking = factory.deleteDocument(Booking);

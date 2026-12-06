@@ -1,5 +1,6 @@
 const Tour = require('../models/tourModel');
 const User = require('../models/userModel');
+const Booking = require('../models/bookingModel');
 const AppError = require('../utils/appError');
 const catchAsync = require('../utils/catchAsync');
 
@@ -72,5 +73,21 @@ exports.updateUserData = catchAsync(async (req, res, next) => {
   res.status(200).render('account', {
     title: 'View your account profile.',
     user: updatedUser,
+  });
+});
+
+exports.getMyTours = catchAsync(async (req, res, next) => {
+  // Can be implemented using virtual populate
+  // 1 ) Find all bookings
+  const bookings = await Booking.find({ user: req.user.id });
+  if (!bookings) return;
+
+  // 2 ) Find tours with the returned ids
+  const tourIDs = bookings.map((el) => el.tour);
+  // Find the id that is in the tourIDs
+  const tours = await Tour.find({ _id: { $in: tourIDs } });
+  res.status(200).render('overview', {
+    title: 'My Tours',
+    tours,
   });
 });

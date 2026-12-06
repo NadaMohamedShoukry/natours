@@ -2,7 +2,9 @@
 import axios from 'axios';
 import { showAlert } from './alert';
 
-const stripe = Stripe(process.env.STRIPE_PUBLIC_KEY);
+const stripe = Stripe(
+  'pk_test_51UivclJ8y09pCMhsi3aoLNbnJ17qU5nopJtVfKkTcNJ5bEiY950HiTpzVbLgm5lgk9mZoNNIcVBzfkOTfd7fR0CD00goRLcnLg',
+);
 
 export const bookTour = async (tourId) => {
   // 1 ) Get checkout session from API
