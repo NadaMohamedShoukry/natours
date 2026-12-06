@@ -7,7 +7,7 @@ const Booking = require('../models/bookingModel');
 
 exports.getCheckoutSession = catchAsync(async (req, res, next) => {
   // 1) Get the current booked tour
-  console.log(req.params.tourId);
+
   const tour = await Tour.findById(req.params.tourId);
   // 2) Create the session
   const session = await stripe.checkout.sessions.create({

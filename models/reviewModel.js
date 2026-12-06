@@ -51,7 +51,7 @@ reviewSchema.statics.calcAverageRating = async function (tourId) {
       },
     },
   ]);
-  console.log(stats);
+  // console.log(stats);
   //save the statistics to the tour
   const ratingsQuantity = stats.length ? stats[0].nRatings : 0;
   const ratingsAverage = stats.length ? stats[0].avgRating : 4.5;

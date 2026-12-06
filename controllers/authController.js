@@ -20,8 +20,7 @@ exports.authenticate = catchAsync(async (req, res, next) => {
   else if (req.cookies.jwt) {
     token = req.cookies.jwt;
   }
-  console.log(req.cookies);
-  console.log(token);
+
   if (!token) {
     return next(
       new AppError('You are not logged in! Please login first.', 401),

@@ -11,8 +11,7 @@ const logoutBtn = document.querySelector('.nav__el--logout');
 const userDataForm = document.querySelector('.form-user-data');
 const userPasswordForm = document.querySelector('.form-user-password');
 const bookingBtn = document.getElementById('book-tour');
-console.log(loginForm);
-console.log('Password form:', userPasswordForm);
+
 //Delegation
 if (mapBox) {
   const locations = JSON.parse(mapBox.dataset.locations);
@@ -21,7 +20,7 @@ if (mapBox) {
 if (loginForm) {
   loginForm.addEventListener('submit', (e) => {
     e.preventDefault();
-    console.log('Login form submitted!');
+
     const email = document.getElementById('email').value;
     const password = document.getElementById('password').value;
     login(email, password);
@@ -49,7 +48,7 @@ if (userPasswordForm) {
     const passwordCurrent = document.getElementById('password-current').value;
     const password = document.getElementById('password').value;
     const passwordConfirm = document.getElementById('password-confirm').value;
-    console.log('Calling updateSettings...');
+
     await updateSettings(
       { passwordCurrent, password, passwordConfirm },
       'password',

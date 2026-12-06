@@ -21,6 +21,7 @@ const userRouter = require('./routes/userRoutes');
 const reviewRouter = require('./routes/reviewRoutes');
 const bookingRouter = require('./routes/bookingRoutes');
 const viewRouter = require('./routes/viewRoutes');
+const compression = require('compression');
 
 const app = express();
 //set up pug engine
@@ -129,7 +130,7 @@ app.use(
     ], // to allow duplicate query string
   }),
 );
-
+app.use(compression());
 app.use((req, res, next) => {
   req.requestTime = new Date().toISOString(); // to convert it to a readable string;
   next();
