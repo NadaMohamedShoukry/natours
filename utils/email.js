@@ -29,8 +29,8 @@ module.exports = class Email {
       port: process.env.EMAIL_PORT,
       // service: 'Gmail',
       auth: {
-        user: process.env.EMAIL_USERNAME,
-        pass: process.env.EMAIL_PASSWORD,
+        user: process.env.EMAIL_USERNAME_DEV,
+        pass: process.env.EMAIL_PASSWORD_DEV,
       },
     });
   }
